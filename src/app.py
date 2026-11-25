@@ -17,6 +17,7 @@ Design choices (see docs/week-08-report.md):
 Run:  .venv/bin/python src/app.py            then open http://127.0.0.1:8000
 """
 import argparse
+import functools
 import json
 import pathlib
 import sys
@@ -80,6 +81,12 @@ class Backend:
             return public(result, time.time() - t0)
 
 
+@functools.cache
+def health_notes():
+    texts = json.loads((WEB / "i18n.json").read_text(encoding="utf-8"))
+    return {lang: texts[lang]["help"] for lang in texts["order"]}
+
+
 def public(result, seconds=None):
     """What the page needs from an Assistant result. Raw model output, passages and the refusal reason
     stay on the server: the page only shows the answer and the official pages behind it."""
@@ -92,6 +99,11 @@ def public(result, seconds=None):
         # About 4% of answers carry no [n] markers (6/150 in week 6, 10/248 in week 7). Every answer must still link to the official
         # pages it was written from (docs/ethics-notes.md), so show the passages given to the model.
         sources, cited = [{**p, "n": None} for p in result.get("passages", [])], False
+        if not note and any(s.get("source") == "NHS.uk" for s in sources):
+            # The assistant adds the 111/999 note only when an NHS.uk page is cited; an uncited answer from
+            # NHS.uk pages needs it too (found in the week 9 live run: M01 in English). The page's "help" text is
+            # the same note (tests/test_web.py checks it equals assistant.HEALTH_NOTE) and needs no torch import.
+            note = health_notes().get(result["lang"])
     return {"lang": result["lang"], "refused": bool(result["refused"]), "answer": answer, "health_note": note,
             "cited": cited, "sources": [{k: s.get(k) for k in SOURCE_KEYS} for s in sources],
             "seconds": None if seconds is None else round(seconds, 1)}

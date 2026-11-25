@@ -169,6 +169,15 @@ class PublicTest(unittest.TestCase):
         self.assertEqual([s["title"] for s in res["sources"]], [SOURCE["title"], "Second page"])
         self.assertTrue(all(s["n"] is None and "text" not in s for s in res["sources"]))
 
+    def test_uncited_answer_from_nhs_pages_gets_health_note(self):
+        res = app.public({"lang": "ur", "refused": False, "answer": "x", "health_note": None, "sources": [],
+                          "passages": [{**SOURCE, "text": "p"}]})  # SOURCE is an NHS.uk page
+        self.assertEqual(res["health_note"], app.health_notes()["ur"])
+        gov = {**SOURCE, "source": "GOV.UK", "text": "p"}
+        res = app.public({"lang": "en", "refused": False, "answer": "x", "health_note": None, "sources": [],
+                          "passages": [gov]})
+        self.assertIsNone(res["health_note"])
+
     def test_refusal_shows_no_pages(self):
         res = app.public({"lang": "en", "refused": True, "answer": "No.", "sources": [],
                           "passages": [{**SOURCE, "text": "p"}]})

@@ -49,12 +49,12 @@ def sections_from_html(html, page_title):
     return sections
 
 
-def fetch_govuk(path, domain):
+def fetch_govuk(path, domain, raw=RAW):
     r = requests.get("https://www.gov.uk/api/content/" + path, headers=UA, timeout=30)
     r.raise_for_status()
     data = r.json()
     url = "https://www.gov.uk/" + path
-    (RAW / f"{page_id(url)}.json").write_text(r.text)
+    (raw / f"{page_id(url)}.json").write_text(r.text)
     det = data.get("details", {})
     html = "".join(det.get(f, "") for f in GOVUK_TEXT_FIELDS if isinstance(det.get(f), str))
     for part in det.get("parts", []):
@@ -69,10 +69,10 @@ def fetch_govuk(path, domain):
     }
 
 
-def fetch_nhs(url, domain):
+def fetch_nhs(url, domain, raw=RAW):
     r = requests.get(url, headers=UA, timeout=30)
     r.raise_for_status()
-    (RAW / f"{page_id(url)}.html").write_text(r.text)
+    (raw / f"{page_id(url)}.html").write_text(r.text)
     soup = BeautifulSoup(r.text, "html.parser")
     reviewed = soup.find(string=lambda s: s and "Page last reviewed" in s)
     reviewed = reviewed.strip().split(":", 1)[1].strip() if reviewed else ""
