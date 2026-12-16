@@ -10,7 +10,7 @@ Crawled 28 Oct 2026 (`fetched_at` on every record). Rebuild with `python src/ing
 | NHS.uk | health | 12 | 7,570 |
 | **Total** | | **38** | **39,014** |
 
-After chunking: 432 chunks (health 101, housing 237, schools 94), median 78 words.
+After chunking: 435 chunks (health 101, housing 238, schools 96), median 78 words. (432 in the week 3 build; 435 after the week 5 chunking change, where short sections are merged only within the same nation.)
 
 Page formats: GOV.UK guide 15, local_transaction 6, answer 3, transaction 1, detailed_guide 1; NHS article 12.
 

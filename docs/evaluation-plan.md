@@ -1,4 +1,4 @@
-# Evaluation plan (Week 1, updated Week 4)
+# Evaluation plan (Week 1, updated Week 7)
 
 ## Stage 1 - Retrieval (done in week 4)
 Test set: `eval/queries.csv`, 30 questions (10 per domain) x 5 languages = 150 queries.
@@ -26,9 +26,20 @@ out-of-scope ones.
 | Hallucination rate | Share of answers containing a claim not supported by the cited source (grounded) or by the official page (ungrounded) |
 | Citation correctness | Share of citations whose source actually supports the sentence it is attached to |
 | Refusal quality | Correct refusals on unanswerable questions; wrong refusals on answerable ones |
-| Readability | Readability score of the English answer before translation (exact formula chosen in week 6) |
+| Readability | English: Flesch Reading Ease and Flesch–Kincaid grade (textstat); all languages: words and words per sentence (chosen in week 7) |
 
-A second rater scores a random sample to report agreement. Automated judges (e.g. RAGAS, Es et al. 2023)
+Week 6 added automatic checks that need no reference answer: valid citation numbers, whether a cited
+passage contains the verbatim answer phrase, answer language (lingua), and refusal rates on 150 answerable
+and 50 unanswerable questions (`eval/unanswerable.csv`). The refusal threshold was set on these same
+questions, so it must be re-checked on the held-out week 7 gold set.
+
+Week 7 built the gold set (`eval/gold_set.csv`): 100 topics in 5 languages, 40 calibration topics (weeks 4-6)
+and 60 held-out topics (50 answerable, 10 unanswerable) that were not used to tune anything. On the held-out
+questions the week 6 threshold refused 2 of 250 answerable and 45 of 50 unanswerable questions; the ungrounded
+baseline declined none. Scores are given by hand with `docs/scoring-rubric.md`.
+
+A second rater scores a random sample to report agreement (percentage agreement and Cohen's kappa; pilot
+sheet `eval/scoring_sheet.xlsx`, 30 blinded items). Automated judges (e.g. RAGAS, Es et al. 2023)
 may be used only alongside human scoring, not instead of it.
 
 ## Stage 3 - User study (week 9, after ethics approval)

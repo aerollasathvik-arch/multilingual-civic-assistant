@@ -1,4 +1,4 @@
-# Architecture (Week 2)
+# Architecture (Week 2, updated Week 8)
 
 ```
             offline (weeks 3-4)                                   online, per question (weeks 5-8)
@@ -7,10 +7,13 @@
                      │   (raw snapshot + dates)                ├─> language ID            (wk 5)
                      │                                         ├─> [optional] translate to English (wk 5, NLLB)
                      └─> chunk.py ─> chunks.csv                ├─> embed query ─> FAISS top-k ─> England filter (wk 5)
-                         (section-aware)                       ├─> refusal check on top score (wk 6)
-                              │                                ├─> LLM: answer only from passages, cite [n] (wk 6)
-                              └─> embed (e5-base) ─> FAISS ────┤
-                                                               └─> answer in user's language + source cards (wk 8)
+                         (section-aware)                       ├─> fuse + rerank (bge-reranker-v2-m3) -> top 3 (wk 5)
+                              │                                ├─> refusal 1: top reranker score < 0.0052 (wk 6)
+                              └─> embed (e5-base) ─> FAISS ────┤─> refusal 2: yes/no "do the passages answer it?" (wk 6)
+                                                               ├─> LLM answers in the user's language, cites [n] (wk 6)
+                                                               ├─> refusal 3: LLM writes NO_ANSWER (wk 6)
+                                                               ├─> source cards from the corpus + NHS 111/999 note (wk 6)
+                                                               └─> web page: picker, RTL, citations -> cards (wk 8)
 ```
 
 | Component | Choice | Licence | Status |
@@ -25,9 +28,10 @@
 | Nation filter | Heading-based nation tag per chunk; England / UK-wide only | - | done (week 5) |
 | Fusion | Reciprocal rank fusion of original-language and translated searches (k = 60) | - | done (week 5) |
 | Reranker | `BAAI/bge-reranker-v2-m3` cross-encoder on top 20 | Apache-2.0 | done (week 5) |
-| Generation | LLM API, chosen in week 6 | - | week 6 |
-| Front-end | Web app, chosen in week 8 | - | week 8 |
+| Generation | `Qwen/Qwen3.5-4B`, run locally (thinking off, greedy decoding); answers written directly in the user's language | Apache-2.0 | done (week 6) |
+| Refusal | Reranker-score threshold + separate yes/no answerability call + NO_ANSWER | - | done (week 6) |
+| Front-end | `src/app.py` (Python `http.server`, local only) + plain HTML/CSS/JS in `web/`; no framework, no web fonts, CSP `default-src 'self'` | - | done (week 8) |
 
-FAISS is a vector index library rather than a database server. At 432 chunks an exact flat index is fast
+FAISS is a vector index library rather than a database server. At 435 chunks an exact flat index is fast
 enough; a vector database (e.g. Chroma, Qdrant) would only be needed for a much larger or frequently
 updated corpus. This is a deliberate choice to explain in the method chapter.

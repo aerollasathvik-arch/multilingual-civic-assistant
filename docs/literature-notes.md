@@ -16,6 +16,9 @@ Use the published venue version when one exists.
 | Machine translation | NLLB Team (2022) *No Language Left Behind: Scaling Human-Centered Machine Translation*. arXiv:2207.04672 | NLLB-200, candidate translation layer (licence CC-BY-NC-4.0: research use only). |
 | Reranking model | Chen, J. et al. (2024) *M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation*. arXiv:2402.03216 | BGE-M3 family; basis of the bge-reranker-v2-m3 cross-encoder used in week 5. |
 | Rank fusion | Cormack, G.V., Clarke, C.L.A. & Buettcher, S. (2009) *Reciprocal rank fusion outperforms Condorcet and individual rank learning methods*. SIGIR '09. doi:10.1145/1571941.1572114 | RRF (k = 60) used to combine original-language and translated searches. |
+| Answer generation | Qwen Team (2026) *Qwen3.5: Towards Native Multimodal Agents*. https://qwen.ai/blog?id=qwen3.5 ; model card https://huggingface.co/Qwen/Qwen3.5-4B (Apache-2.0) | Qwen3.5-4B, the LLM chosen in week 6; the card states support for 201 languages and dialects. |
+| Rater agreement | Cohen, J. (1960) 'A coefficient of agreement for nominal scales'. *Educational and Psychological Measurement* 20(1), pp. 37–46 | Cohen's kappa, used for agreement between the two raters of the week 7 scoring sheet. |
+| Readability | Kincaid, J.P., Fishburne, R.P., Rogers, R.L. & Chissom, B.S. (1975) *Derivation of New Readability Formulas … for Navy Enlisted Personnel*. Research Branch Report 8-75, Naval Technical Training Command | Flesch–Kincaid grade level; with Flesch Reading Ease, the English readability measure chosen in week 7. |
 | Lexical retrieval | Robertson, S. & Zaragoza, H. (2009) *The Probabilistic Relevance Framework: BM25 and Beyond*. Foundations and Trends in Information Retrieval 3(4) | BM25 baseline in week 4. |
 
 Gaps still to read for the literature review chapter (week 11): hallucination surveys, plain-language /
