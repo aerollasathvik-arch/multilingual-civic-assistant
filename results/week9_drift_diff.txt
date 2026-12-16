@@ -1,0 +1,306 @@
+Content drift: week 3 crawl (2026-10-28) vs re-crawl (2026-11-20)
+
+=== School admissions (https://www.gov.uk/schools-admissions)
+    public date 2025-01-08 -> 2025-01-08; similarity 0.986; 3 change block(s)
+  … other areas. You can search online to find
+  + and compare
+  … give your child a place. You can find
+  - out more by: visiting
+  + information about primary and secondary schools , including: exam and test results where to find school policies where to find Ofsted reports subjects pupils entered in the previous academic year You can also: visit
+  … the school - most schools have open days
+  - reading the school’s most recent Ofsted reports checking school performance tables talking
+  + talk
+
+=== Complain about a school (https://www.gov.uk/complain-about-school)
+    public date 2014-12-03 -> 2014-12-03; similarity 0.999; 1 change block(s)
+  … Local council Criminal behaviour Police Data protection Information
+  - Commissioner’s Office
+  + Commission
+
+=== Private renting for tenants: evictions in England (https://www.gov.uk/private-renting-evictions)
+    public date 2015-10-23 -> 2015-10-23; similarity 0.684; 87 change block(s)
+  … periodic tenancies excluded tenancies or licences regulated tenancies
+  - If you live in Northern Ireland, Scotland or Wales, your landlord must follow
+  + This guidance is for England only. There’s
+  … Scotland or Wales, your landlord must follow different
+  - procedures to evict you:
+  + guidance on:
+  … eviction rules in Scotland eviction rules in Wales
+  - If your landlord gives written notice that they need you to leave your home, you can get free legal advice from the Housing Loss Prevention Advice Service . This may help you to keep your home.
+  … date is usually known as a ‘fixed-term tenancy’.
+  - Your landlord can only
+  + To
+  … a ‘fixed-term tenancy’. Your landlord can only evict
+  - you for certain reasons, for example: you have not paid the rent you are committing antisocial behaviour you have broken other terms of your tenancy your landlord or their close family needs to move into the property your landlord needs to sell the property Your landlord cannot evict you to move in or sell the property within the first 12 months of your tenancy. Your landlord
+  + you, landlords
+  … of your tenancy. Your landlord must give you
+  - the proper
+  … Your landlord must give you the proper notice
+  - to leave your home. The amount of time
+  + and their reasons (grounds) for evicting you . If you have an assured periodic tenancy,
+  … leave your home. The amount of time they
+  - will need to
+  + must
+  … of time they will need to give you
+  - depends on their reason for giving
+  + a section 8
+  … you depends on their reason for giving notice.
+  - Your
+  + If you do not leave by the date in the notice, your
+  … on their reason for giving notice. Your landlord
+  - must
+  + may
+  … to the court for a possession order .
+  - Your landlord will need to show that they followed the correct processes for tenancy deposits, including protecting it in a government-approved scheme. Read Stage 1 of the notices of possession guidance to check deposit rules.
+  … of possession guidance to check deposit rules. If
+  - the court gives your landlord a possession order and
+  … landlord a possession order and you do not
+  - leave by
+  + follow
+  … order and you do not leave by the
+  - date
+  + terms
+  … do not leave by the date in the
+  + possession
+  … by the date in the order, your landlord
+  - must
+  + can
+  … warrant for possession . This means bailiffs can
+  - evict
+  + remove
+  … means bailiffs can evict you from the property.
+  - If you claim Universal Credit or Housing Benefit , your landlord may be able to get the rent paid straight to them instead of evicting you. This is known as ‘managed payments’.
+  … action if your landlord has evicted you illegally.
+  - Shelter
+  + Citizen’s Advice
+  … evicted you illegally. Shelter has more information about
+  - eviction of
+  + your rights if you’re an
+  … Shelter has more information about eviction of excluded
+  - occupiers
+  + occupier or if you’re an occupier with basic protection
+  … Shelter has more information about regulated tenancies .
+  - Landlords cannot usually apply
+  + If you claim Universal Credit or Housing Benefit , your landlord may be able
+  … regulated tenancies . Landlords cannot usually apply to
+  + get
+  … tenancies . Landlords cannot usually apply to the
+  - court for an accelerated possession order, even if they gave you a valid section 21 notice before 1 May 2026.
+  + rent paid straight to them instead of evicting you. This is known as ‘managed payments’.
+  … notice before 1 May 2026. If your landlord
+  - made a valid application
+  + gives written notice that they need you
+  … If your landlord made a valid application to
+  - the court for an accelerated possession order on or before 31 July 2026, their application will be issued by the court. Your landlord can apply for an accelerated possession order if they gave
+  + leave your home,
+  … an accelerated possession order if they gave you
+  - a valid possession notice before 1 May 2026. The notice must still have been valid at 11:59pm on 30 April 2026, and they must have given you either: a Section 8 or Section 21 notice and applied to court before the notice expired or before 1 August 2026 (whichever was earlier) and the claim for possession has not ended a Section 8 notice for rent arrears but your landlord could not apply to court b
+  … the rules. You can get free legal advice
+  - through
+  + from the Housing Loss Prevention Advice Service . This may help you to keep your home. Your landlord must give you notice to evict you. If they do not follow the correct procedure, they may be guilty of harassing or illegally evicting you. If your landlord gives you notice, you can get free advice from
+  … the Housing Loss Prevention Advice Service . If
+  + you have an assured periodic tenancy , your landlord can only evict you if they give you a section 8 notice. Your landlord will need to give you the correct notice period. They’ll also need to explain what reasons (known as ‘grounds’) they’re using to evict you. Some of the reasons your landlord can use a section 8 notice include: you have not paid the rent you are committing antisocial behaviour 
+  … Advice Service . If your landlord applies for
+  - accelerated possession,
+  + a possession order . Grounds are either ‘discretionary’ or ‘mandatory’. A ‘discretionary ground’ means your landlord needs to prove it and
+  … your landlord applies for accelerated possession, the court
+  - will send you: a copy of
+  + then decides if it is reasonable for them to evict you. For example, you have broken the tenancy agreement. A ‘mandatory ground’ means if
+  … will send you: a copy of your landlord’s
+  - application
+  + evidence proves the ground is met, the court must give them
+  … you: a copy of your landlord’s application a
+  - ‘defence form’ Fill
+  + possession order. For example, they are selling the property. The notice period depends on the ground being used. Landlords must give at least the minimum notice for the grounds they’re using. They can give more than this if they’d like to. The notice period will usually be 4 months if you have not done anything wrong. It may be 2 months
+  … your landlord’s application a ‘defence form’ Fill in
+  + some specialist cases. The notice period may be shorter if you are at fault, for example, you owe rent. You do not have to leave during
+  … landlord’s application a ‘defence form’ Fill in the
+  - defence form
+  + notice period. Your landlord can start court proceedings
+  … ‘defence form’ Fill in the defence form to
+  - challenge
+  + apply for a possession order. If your landlord gave you a section 8 notice on or after 1 May 2026, they’ll usually have up to 12 months to apply. A court will only give your landlord a possession order to evict you if they can show that one of
+  … Fill in the defence form to challenge the
+  - application
+  + following things have happened: your landlord returned the deposit to you, in full
+  … the defence form to challenge the application or
+  - write
+  + with any deductions that you agreed you challenged your landlord through the court on whether the deposit protection requirements were met, and the case has been decided, settled or withdrawn your landlord still has the deposit and it’s in
+  … form to challenge the application or write a
+  - statement outlining
+  + government-approved scheme If
+  … the application or write a statement outlining your
+  - circumstances. You can get help filling in
+  + landlord still has
+  … circumstances. You can get help filling in the
+  - defence form from
+  + deposit by
+  … help filling in the defence form from the
+  - Housing Loss Prevention Advice Service . You must complete and return the defence form or statement
+  + possession hearing , they will need to prove
+  … the defence form or statement to the court
+  - within
+  + that: it’s protected in a government-approved scheme they’re following the scheme’s rules they have given you the required information about the scheme, known as ‘prescribed information’ These rules do not apply to grounds 7A or
+  … form or statement to the court within 14
+  - days of receiving it. A judge
+  + for antisocial behaviour. Your landlord cannot usually use this notice to start court proceedings. This includes section 8 notices and section 21 notices. If they did not apply to the court by 31 July 2026, the notice
+  … 14 days of receiving it. A judge will
+  - decide whether to: issue
+  + usually become invalid. Your landlord will need to serve you with
+  … A judge will decide whether to: issue a
+  - possession order, giving your landlord the right
+  + new section 8 notice
+  … your landlord the right to evict you and
+  - take possession of the property (this is normally the case) have a court hearing (this usually only happens if the paperwork is not in order or you’ve raised an important issue) Even if there’s a hearing, the court can still decide to issue
+  + apply for
+  … can still decide to issue a possession order.
+  - If
+  + Assured periodic tenancies cannot have an end date, even if you’re a student. There are different rules if you live in halls or private halls . Your landlord will be able to end your tenancy using ground 4A at
+  … decide to issue a possession order. If the
+  - judge makes
+  + end of the academic year if all of the following apply: all the tenants were full time students when they signed the tenancy, or expected to become students during the tenancy your landlord intends to let to students when they next let the property the tenancy was signed less than 6 months before the date you could move in the property is
+  … a possession order. If the judge makes a
+  - possession order, you’ll normally have 14
+  + house in multiple occupation ( HMO )
+  … a possession order, you’ll normally have 14 or
+  - 28 days
+  + is part of a HMO you received written notice that you may be evicted under ground 4A before you signed the tenancy you were given 4 months’ notice of intention
+  … you’ll normally have 14 or 28 days to
+  - leave
+  + evict -
+  … have 14 or 28 days to leave the
+  - property. If this will cause you exceptional hardship, the judge may give you up to 42 days to leave.
+  + notice period must end between 1 June and 30 September
+  … days to leave. If you do not leave
+  - at this point,
+  + the property by the date specified on the possession notice ,
+  … not leave at this point, your landlord can
+  - use bailiffs
+  + apply
+  … this point, your landlord can use bailiffs to
+  - evict you. If your landlord goes to
+  + the
+  … evict you. If your landlord goes to court
+  - to evict you, there will be
+  + for
+  … court to evict you, there will be a
+  - ‘possession hearing’.
+  + possession order.
+  … notice before going to court to evict you.
+  - The rules are different if
+  + There will usually be a ‘possession hearing’. If
+  … you. The rules are different if your landlord
+  - asked you to leave before 1 May 2026 .
+  + applied for an accelerated possession order , it does not usually need a court hearing.
+  … disagree with anything your landlord put on the
+  - ‘claim
+  + claim
+  … anything your landlord put on the ‘claim for
+  - possession’
+  + possession
+  … also tell you how to access the service.
+  - If your landlord gives written notice that they need you to leave your home, you can get free legal advice from the
+  + The
+  … advice from the Housing Loss Prevention Advice Service
+  - . They
+  … can help you fill out the defence form.
+  - If you have not received advice before, you can
+  + You may also be able to
+  … representation in court on the day of the
+  - hearing. This is under
+  + hearing from
+  … is under the Housing Loss Prevention Advice Service.
+  - For more information,
+  + To find out
+  … Loss Prevention Advice Service. For more information, contact
+  - the
+  + the:
+  … the court where your case is being heard
+  - or the
+  … heard or the Housing Loss Prevention Advice Service
+  - .
+  … order. If you do not make the payments,
+  - action could be taken by
+  + your landlord can ask
+  … the payments, action could be taken by the
+  - courts
+  + court
+  … if you’re on benefits or a low income.
+  + Landlords cannot usually apply to the court for an accelerated possession order, even if they gave you a valid section 21 notice before 1 May 2026. If your landlord made a valid application to the court for an accelerated possession order in time, the court will issue it (if it has not already done so). The deadline was either 31 July 2026 or the date the section 21 notice expired, whichever happe
+  … a low income. If you do not leave
+  + at this point,
+  … low income. If you do not leave your
+  - home
+  + landlord can use bailiffs to evict you. Your landlord can ask the court for a ‘warrant for possession’ if you: do not leave the property
+  … leave your home by the date given in
+  + an outright order for possession break the terms of
+  … your home by the date given in a
+  + suspended order for
+  … home by the date given in a possession
+  - order , your landlord can apply to the court for a ‘warrant of possession’.
+  … gives a warrant, you’ll be sent an eviction
+  + notice. The eviction
+  … a warrant, you’ll be sent an eviction notice
+  - that gives a
+  + will tell you what
+  … sent an eviction notice that gives a date
+  - when
+  … eviction notice that gives a date when you
+  - must
+  + need to
+  … gives a date when you must leave your
+  - home. Bailiffs
+  + home by. You
+  … when you must leave your home. Bailiffs can
+  + choose to leave before this date. If you do not leave, bailiffs will
+  … must leave your home. Bailiffs can evict you
+  - after this date.
+  + at the date and time shown on the notice.
+  … legal adviser Citizens Advice Shelter’s housing advice helpline
+  + Advicelocal to find independent advice in your area
+
+=== Universal Credit (https://www.gov.uk/universal-credit)
+    public date 2024-10-17 -> 2024-10-17; similarity 0.998; 1 change block(s)
+  … could get by using a benefits calculator .
+  + If you get Universal Credit, you’ll earn Class 3 National Insurance credits , which count towards your State Pension.
+
+=== How Council Tax works (https://www.gov.uk/council-tax)
+    public date 2025-02-05 -> 2025-02-05; similarity 0.999; 1 change block(s)
+  … empty home is undergoing major repairs or structural
+  - alternations
+  + alterations
+
+=== How pharmacies can help (https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/)
+    public date 2024-07-30 -> 2024-07-30; similarity 0.881; 11 change block(s)
+  … 64 years) shingles (aged 18 years and over)
+  + Some pharmacies can offer treatment for more conditions and give you prescription medicine if needed. These are called prescribing pharmacies. They may be able to help you with: acne (aged 12 years and over) outer ear infection (aged 18 years and over) hay fever (aged 3 to 11 years) migraine (aged 18 years and over) scabies (aged 1 year and over) some other skin infections (aged 12 years and over)
+  … can still offer advice and support decisions about
+  - self care
+  + self-care
+  … and support decisions about self care treatment with
+  - over the counter medicines,
+  + medicines you can buy from a pharmacy,
+  … pharmacy with one of these conditions, the pharmacist
+  - will
+  + will: check your symptoms
+  … of these conditions, the pharmacist will offer you
+  - advice, treatment
+  + advice and treatment,
+  … to a GP or other health professional if
+  - needed. They will also update
+  + needed inform
+  … if needed. They will also update your GP
+  + so your
+  … needed. They will also update your GP health
+  - record, but your information will not
+  + record can
+  … health record, but your information will not be
+  - shared with anyone else. Most
+  + updated Not all
+  … be shared with anyone else. Most pharmacies can
+  - provide prescription medicine
+  + offer treatment
+  … else. Most pharmacies can provide prescription medicine for
+  - these conditions but
+  + every condition, so you should
+

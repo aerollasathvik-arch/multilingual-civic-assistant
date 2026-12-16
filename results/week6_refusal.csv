@@ -1,0 +1,14 @@
+mode,answerable,reason,n,version
+direct,False,low relevance,32,v1
+direct,False,model: not in sources,1,v1
+direct,False,,17,v1
+direct,True,,150,v1
+direct,False,check: not in sources,10,final
+direct,False,low relevance,32,final
+direct,False,model: not in sources,1,final
+direct,False,,7,final
+direct,True,,150,final
+translate,False,check: not in sources,6,final
+translate,False,low relevance,27,final
+translate,False,,7,final
+translate,True,,120,final

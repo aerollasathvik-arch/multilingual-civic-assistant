@@ -1,0 +1,9 @@
+split,comparison,topics,english,other,only_english,only_other,mcnemar_p,holm_p
+ALL,en vs pl,49,0.796,0.612,11,2,0.0225,0.0225
+ALL,en vs ro,49,0.796,0.612,9,0,0.00391,0.00781
+ALL,en vs ar,49,0.796,0.551,12,0,0.000488,0.00195
+ALL,en vs ur,49,0.796,0.592,10,0,0.00195,0.00586
+heldout,en vs pl,31,0.839,0.645,7,1,0.0703,0.141
+heldout,en vs ro,31,0.839,0.71,4,0,0.125,0.141
+heldout,en vs ar,31,0.839,0.581,8,0,0.00781,0.0312
+heldout,en vs ur,31,0.839,0.645,6,0,0.0312,0.0938

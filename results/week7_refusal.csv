@@ -1,0 +1,6 @@
+answerable,reason,n
+False,check: not in sources,15
+False,low relevance,30
+False,,5
+True,low relevance,2
+True,,248

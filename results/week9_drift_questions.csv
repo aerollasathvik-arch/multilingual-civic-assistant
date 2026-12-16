@@ -1,0 +1,81 @@
+split,qid,domain,question_en,gold_url,evidence,evidence_in_week3,evidence_still_live
+calibration,S01,schools,When is the deadline to apply for a primary school place?,https://www.gov.uk/schools-admissions,close on 15 January,True,True
+calibration,S02,schools,What is the last date to apply for a secondary school place?,https://www.gov.uk/schools-admissions,by 31 October,True,True
+calibration,S03,schools,When will I find out which primary school my child has been offered?,https://www.gov.uk/schools-admissions,primary schools on 16 April,True,True
+calibration,S04,schools,How long do I have to appeal if my child is refused a school place?,https://www.gov.uk/schools-admissions,at least 20 school days,True,True
+calibration,S05,schools,Can I be fined for taking my child on holiday during term time?,https://www.gov.uk/school-attendance-absence,fined or face legal action for taking your child on holiday,True,True
+calibration,S06,schools,Can my child get free school meals if I receive Universal Credit?,https://www.gov.uk/apply-free-school-meals,free school meals if you get any of the following,True,True
+calibration,S07,schools,Is school transport free if the school is far from home?,https://www.gov.uk/free-school-transport,more than 2 miles away and the child is under 8,True,True
+calibration,S08,schools,At what age can my child leave school?,https://www.gov.uk/know-when-you-can-leave-school,16 by the end of the summer holidays,True,True
+calibration,S09,schools,What support can my child get for special educational needs?,https://www.gov.uk/children-with-special-educational-needs,SEN support - support given in school,True,True
+calibration,S10,schools,How do I complain about my child's state school?,https://www.gov.uk/complain-about-school,different ways to complain in England,True,True
+calibration,H01,housing,Can my landlord evict me without giving a reason?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,section 21 process,True,True
+calibration,H02,housing,How often can my landlord increase the rent?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,increase the rent once a year,True,True
+calibration,H03,housing,My landlord took a deposit from me. Does it have to be protected?,https://www.gov.uk/tenancy-deposit-protection,Deposit Protection Service,True,True
+calibration,H04,housing,How can I get help paying my rent if I am on a low income?,https://www.gov.uk/housing-benefit,help you pay your rent,True,True
+calibration,H05,housing,How do I apply for council housing?,https://www.gov.uk/council-housing,join a waiting list,True,True
+calibration,H06,housing,I am about to lose my home. Can the council help me?,https://www.gov.uk/homelessness-help-from-council,homeless or about to lose your home,True,True
+calibration,H07,housing,Does my landlord have to keep my rented home in good repair?,https://www.gov.uk/private-renting,safe and in a good state of repair,True,True
+calibration,H08,housing,How much notice must my landlord give before visiting the property?,https://www.gov.uk/private-renting,24 hours,True,True
+calibration,H09,housing,Do I get a council tax discount if I live alone?,https://www.gov.uk/council-tax,25% off your bill,True,True
+calibration,H10,housing,What can I do if my council or housing association wants to evict me?,https://www.gov.uk/council-housing-association-evictions,stop or delay the eviction,True,True
+calibration,M01,health,How do I register with a GP surgery?,https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/,change your current GP surgery online,True,True
+calibration,M02,health,Do I need proof of address or immigration status to register with a GP?,https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/,"do not need ID, proof of address",True,True
+calibration,M03,health,When should I use NHS 111?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/,if you think you need medical help right now,True,True
+calibration,M04,health,When should I go to A&E?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-go-to-ae/,serious injuries and life-threatening emergencies,True,True
+calibration,M05,health,When should I call 999?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/,999 is for life-threatening emergencies,True,True
+calibration,M06,health,How can I find an NHS dentist?,https://www.nhs.uk/nhs-services/dentists/how-to-find-an-nhs-dentist/,Ask for an NHS appointment,True,True
+calibration,M07,health,How much does a basic NHS dental check-up cost?,https://www.nhs.uk/nhs-services/dentists/how-much-nhs-dental-treatment-costs/,£27.90,True,True
+calibration,M08,health,Can a pharmacy give me prescription medicine without seeing a GP?,https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/,This is called Pharmacy First,True,True
+calibration,M09,health,Can I get help with health costs if I have a low income?,https://www.nhs.uk/nhs-services/help-with-health-costs/nhs-low-income-scheme-lis/,HC2 certificate,True,True
+calibration,M10,health,How much is the immigration health surcharge for students?,https://www.gov.uk/healthcare-immigration-application,£776 per year for students,True,True
+heldout,S11,schools,At what age does my child start school?,https://www.gov.uk/schools-admissions,start reception full-time in september after their fourth birthday,True,True
+heldout,S12,schools,How many children can be in an infant class?,https://www.gov.uk/schools-admissions,class size is limited to 30,True,True
+heldout,S13,schools,What happens if my child does not get a place at any school I applied for?,https://www.gov.uk/schools-admissions,the local council must provide a place at another school,True,True
+heldout,S14,schools,How long does a school have to keep its waiting list open?,https://www.gov.uk/schools-admissions,for at least the first term of each school year,True,True
+heldout,S15,schools,What happens if I do not pay a school absence fine?,https://www.gov.uk/school-attendance-absence,if you do not pay the fine in 28 days,True,True
+heldout,S16,schools,When is my child allowed to miss school?,https://www.gov.uk/school-attendance-absence,you have advance permission from the school,True,True
+heldout,S17,schools,Can my child in reception get free school meals?,https://www.gov.uk/apply-free-school-meals,reception class year 1 year 2,True,True
+heldout,S18,schools,My child is 9. How far away must the school be to get free school transport?,https://www.gov.uk/free-school-transport,more than 3 miles away and the child is 8 or over,True,True
+heldout,S19,schools,How many branded uniform items can a school make me buy?,https://www.gov.uk/school-uniform,more than 3 items of branded school uniform,True,True
+heldout,S20,schools,How long does the council take to decide on an EHC plan?,https://www.gov.uk/children-with-special-educational-needs,within 16 weeks,True,True
+heldout,S21,schools,Can I ask the council to assess my child for an EHC plan?,https://www.gov.uk/children-with-special-educational-needs,you can ask your local authority to carry out an assessment,True,True
+heldout,S22,schools,What is a free school?,https://www.gov.uk/types-of-school,free schools are funded by the government but are not run by the local authority,True,True
+heldout,S23,schools,Do academies charge school fees?,https://www.gov.uk/types-of-school,academies do not charge fees,True,True
+heldout,S24,schools,Where can I find my child's school holiday dates?,https://www.gov.uk/school-term-holiday-dates,holiday dates on your local council,True,True
+heldout,S25,schools,My child left school at 16. What must they do until they are 18?,https://www.gov.uk/know-when-you-can-leave-school,"stay in full-time education, for example at a college",True,True
+heldout,S26,schools,How long do I have to complain to the SEND tribunal about disability discrimination at school?,https://www.gov.uk/complain-about-school,within 6 months of the discrimination taking place,True,True
+heldout,H11,housing,What is the most a landlord can ask for as a deposit?,https://www.gov.uk/private-renting,"rent for the year is less than £50,000",True,True
+heldout,H12,housing,How quickly must my landlord put my deposit in a protection scheme?,https://www.gov.uk/tenancy-deposit-protection,within 30 days of getting it,True,True
+heldout,H13,housing,How long does my landlord have to give my deposit back when I move out?,https://www.gov.uk/tenancy-deposit-protection,within 10 days of you both agreeing,True,True
+heldout,H14,housing,How much notice do I need to give to leave my rented home?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,end it by giving 2 months,True,True
+heldout,H15,housing,How much rent can a landlord ask me to pay in advance?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,a maximum of 1 month,True,True
+heldout,H16,housing,Can I keep a pet in my rented home?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,you can ask to keep a pet in the property,True,True
+heldout,H17,housing,Can a landlord refuse to rent to me because I get benefits?,https://www.gov.uk/guidance/renters-rights-act-overview-for-tenants,cannot refuse to rent a property to a tenant who is on benefits,True,True
+heldout,H18,housing,My landlord will not do the repairs. Who can help me?,https://www.gov.uk/private-renting,environmental health department at your local council,True,True
+heldout,H19,housing,Does my landlord have to do a gas safety check?,https://www.gov.uk/private-renting,annual gas safety check,True,True
+heldout,H20,housing,How much can a landlord be fined for illegally evicting a tenant?,https://www.gov.uk/private-renting-evictions,"fine of up to £40,000",True,True
+heldout,H21,housing,What counts as harassment by a landlord?,https://www.gov.uk/private-renting-evictions,withholding keys,True,True
+heldout,H22,housing,Will my Housing Benefit go down if I have a spare bedroom?,https://www.gov.uk/housing-benefit,reduced by 14%,True,True
+heldout,H23,housing,How long does it take to get the first Universal Credit payment?,https://www.gov.uk/universal-credit,around 5 weeks to get your first payment,True,True
+heldout,H24,housing,How much savings can I have and still claim Universal Credit?,https://www.gov.uk/universal-credit,"£16,000 or less in money, savings and investments",True,True
+heldout,H25,housing,How much extra Universal Credit do I get for each child?,https://www.gov.uk/universal-credit,£303.94 a month for each child,True,True
+heldout,H26,housing,Do students have to pay Council Tax?,https://www.gov.uk/council-tax,a full-time student do not have to pay council tax,True,True
+heldout,H27,housing,I am struggling to pay my Council Tax. Can I pay it over 12 months?,https://www.gov.uk/council-tax,over 12 months instead of 10,True,True
+heldout,M11,health,How long does it take to be registered with a GP after I apply online?,https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/,usually be within 5 days,True,True
+heldout,M12,health,Can I see a GP if I am only staying in an area for a few weeks?,https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/,temporary patient for up to 3 months,True,True
+heldout,M13,health,"If a GP surgery refuses to register me, do they have to tell me why?",https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/,write to you within 14 days to explain why,True,True
+heldout,M14,health,Can I get a GP appointment in the evening or at the weekend?,https://www.nhs.uk/nhs-services/gps/gp-appointments-and-bookings/,saturdays between 9am and 5pm,True,True
+heldout,M15,health,Can I use 111 online for my 3-year-old?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/,111 online is for people aged 5 and over,True,True
+heldout,M16,health,I have run out of my regular medicine. Can 111 help?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-use-111/,emergency supply of regularly prescribed medicine,True,True
+heldout,M17,health,Should I drive myself to A&E?,https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-go-to-ae/,do not drive to a&e,True,True
+heldout,M18,health,"If I call 999, will an ambulance always come?",https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/,calling 999 does not always mean an ambulance will be sent,True,True
+heldout,M19,health,Do I have to pay again if I need more dental treatment a few weeks later?,https://www.nhs.uk/nhs-services/dentists/how-much-nhs-dental-treatment-costs/,"within 2 months, you do not have to pay extra",True,True
+heldout,M20,health,Do I have to pay to get my dentures repaired on the NHS?,https://www.nhs.uk/nhs-services/dentists/how-much-nhs-dental-treatment-costs/,your false teeth (dentures) need to be repaired,True,True
+heldout,M21,health,What should I do with old medicines I no longer need?,https://www.nhs.uk/nhs-services/pharmacies/how-pharmacies-can-help/,take it to your pharmacy to be disposed of safely,True,True
+heldout,M22,health,Can I get free prescriptions while I am pregnant?,https://www.nhs.uk/pregnancy/finding-out/what-to-do-when-you-find-out-you-are-pregnant/,maternity exemption (matex) certificate,True,True
+heldout,M23,health,What is the savings limit for the NHS Low Income Scheme?,https://www.nhs.uk/nhs-services/help-with-health-costs/nhs-low-income-scheme-lis/,"£16,000 for everyone else",True,True
+heldout,M24,health,How do I apply for the NHS Low Income Scheme by post?,https://www.nhs.uk/nhs-services/help-with-health-costs/nhs-low-income-scheme-lis/,complete an hc1 form,True,True
+heldout,M25,health,I am visiting England. Is A&E free for me?,https://www.nhs.uk/nhs-services/visiting-or-moving-to-england/how-to-access-nhs-services-in-england-if-you-are-visiting-from-abroad/,are exempt from charges,True,True
+heldout,M26,health,How much do overseas visitors pay for NHS hospital treatment?,https://www.nhs.uk/nhs-services/visiting-or-moving-to-england/how-to-access-nhs-services-in-england-if-you-are-visiting-from-abroad/,charged at 150% of the national nhs rate,True,True
+heldout,M27,health,When should I have the whooping cough vaccine in pregnancy?,https://www.nhs.uk/vaccinations/nhs-vaccinations-and-when-to-have-them/,around 20 weeks pregnant,True,True

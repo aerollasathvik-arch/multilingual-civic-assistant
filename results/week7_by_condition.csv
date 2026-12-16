@@ -1,0 +1,13 @@
+condition,lang,n_answerable,answerable_refused,cited,cites_answer,lang_ok,words,words_per_sentence,flesch_reading_ease,fk_grade,n_unanswerable,unanswerable_refused,sec_per_answer
+grounded,ALL,250,0.008,0.96,0.923,1.0,50.8,17.7,66.2,8.4,50,0.9,17.0
+grounded,en,50,0.0,1.0,0.98,1.0,55.6,17.8,66.2,8.4,10,1.0,21.3
+grounded,pl,50,0.02,0.939,0.898,1.0,40.0,15.0,,,10,0.9,10.8
+grounded,ro,50,0.02,1.0,0.959,1.0,57.4,18.8,,,10,0.8,15.7
+grounded,ar,50,0.0,0.94,0.92,1.0,44.3,16.8,,,10,1.0,28.6
+grounded,ur,50,0.0,0.92,0.86,1.0,56.6,19.9,,,10,0.8,8.9
+ungrounded,ALL,250,0.0,,,1.0,78.2,14.2,72.0,6.4,50,0.0,8.4
+ungrounded,en,50,0.0,,,1.0,80.6,13.2,71.9,6.4,10,0.0,14.0
+ungrounded,pl,50,0.0,,,1.0,67.1,11.9,,,10,0.0,6.8
+ungrounded,ro,50,0.0,,,1.0,83.3,15.1,,,10,0.0,7.3
+ungrounded,ar,50,0.0,,,1.0,71.2,14.2,,,10,0.0,5.6
+ungrounded,ur,50,0.0,,,1.0,88.7,16.6,,,10,0.0,8.4

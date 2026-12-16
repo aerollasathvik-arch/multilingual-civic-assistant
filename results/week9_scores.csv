@@ -1,0 +1,7 @@
+split,condition,items_scored,accuracy_correct,n_answerable,accuracy_partly_correct,accuracy_incorrect,accuracy_refused,hallucination_rate,n_answered,citations_all_correct,n_cited,correct_refusals,n_unanswerable,wrong_refusals,accuracy_correct_ci95,hallucination_rate_ci95,citations_all_correct_ci95,correct_refusals_ci95
+ALL,grounded,0,,0,,,,,0,,0,,0,,,,,
+ALL,ungrounded,0,,0,,,,,0,,0,,0,,,,,
+calibration,grounded,0,,0,,,,,0,,0,,0,,,,,
+calibration,ungrounded,0,,0,,,,,0,,0,,0,,,,,
+heldout,grounded,0,,0,,,,,0,,0,,0,,,,,
+heldout,ungrounded,0,,0,,,,,0,,0,,0,,,,,
