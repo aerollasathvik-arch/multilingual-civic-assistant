@@ -541,7 +541,7 @@ UNANSWERABLE = {
 
 def main():
     pages = {}
-    for line in open(ROOT / "data/processed/pages.jsonl"):
+    for line in open(ROOT / "data/processed/pages.jsonl", encoding="utf-8"):
         r = json.loads(line)
         pages[r["url"]] = " ".join(s["text"] for s in r["sections"]).lower()
     bad = [(q, url, ev) for q, (_, url, ev, _, _) in HELDOUT.items() if url not in pages or ev.lower() not in pages[url]]

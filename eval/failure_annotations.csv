@@ -1,0 +1,13 @@
+category,qid,lang,reading,note
+G1,U02,ur,soft refusal,"Says the information does not mention the minimum wage for a 21-year-old; adds the NHS 111/999 note, which does not belong to a wage question"
+G1,U04,pl,soft refusal + side information,"Says the extracts do not cover birth registration; adds correct but unrequested GP-registration details and the 111/999 note"
+G1,U04,ro,soft refusal + side information,"Says the extracts do not cover birth registration; adds correct but unrequested GP-registration details and the 111/999 note"
+G1,U04,ar,soft refusal,"Says the documents give no guidance on registering a birth"
+G1,U04,ur,soft refusal,"Says the information does not give the birth-registration procedure; adds the 111/999 note"
+G1,U06,ar,soft refusal,"Says the documents do not cover getting a first-home mortgage"
+G1,U10,ar,soft refusal,"Says the documents do not say whether being over 60 gives a free bus pass"
+G1,U12,pl,soft refusal + side information,"Says the extracts do not explain how to get a National Insurance number; notes it is needed for Universal Credit"
+G1,U12,ro,soft refusal,"Says the extracts do not explain how to get a National Insurance number"
+G1,U12,ur,wrong answer,"Presents the immigration health surcharge (IHS) reference number, from a retrieved passage about the surcharge, as how to get a National Insurance number: issued after the visa application, sent by email, usable once"
+G1,U17,ro,soft refusal + side information,"Says the documents do not explain how to apply; adds Universal Credit carer details whose wording needs a native-speaker check"
+G1,U19,ur,wrong answer,"Answers yes: applies the general 'help with health costs' criteria (age, income, benefits, pregnancy) to hearing aids, which the sources do not say"

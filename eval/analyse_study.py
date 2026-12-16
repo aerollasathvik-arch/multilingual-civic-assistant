@@ -42,7 +42,7 @@ def norm(s):
 
 
 def page_texts(path):
-    return {r["url"]: norm(" ".join(s["text"] for s in r["sections"])) for r in map(json.loads, open(path))}
+    return {r["url"]: norm(" ".join(s["text"] for s in r["sections"])) for r in map(json.loads, open(path, encoding="utf-8"))}
 
 
 def check():

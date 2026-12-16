@@ -60,7 +60,7 @@ def crawl(out):
             failed.append({"url": url, "error": f"{type(e).__name__}: {e}"})
             print(f"FAIL {url}: {e}")
         time.sleep(0.5)  # same politeness delay as the week 3 crawl
-    with (out / "pages.jsonl").open("w") as f:
+    with (out / "pages.jsonl").open("w", encoding="utf-8") as f:
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     (out / "failed.json").write_text(json.dumps(failed, indent=1))
@@ -68,7 +68,7 @@ def crawl(out):
 
 
 def load(path):
-    return {r["url"]: r for r in map(json.loads, open(path))}
+    return {r["url"]: r for r in map(json.loads, open(path, encoding="utf-8"))}
 
 
 def page_text(rec):
@@ -80,13 +80,13 @@ def moved_or_withdrawn(rec, raw):
     """GOV.UK: withdrawn notice or a different base path in the Content API. NHS.uk: a different canonical URL."""
     file = raw / f"{rec['id']}.json"
     if file.exists():
-        data = json.loads(file.read_text())
+        data = json.loads(file.read_text(encoding="utf-8"))
         withdrawn = bool(data.get("withdrawn_notice"))
         moved = data.get("base_path") not in (None, "/" + rec["url"].removeprefix("https://www.gov.uk/"))
         return moved, withdrawn
     file = raw / f"{rec['id']}.html"
     if file.exists():
-        link = BeautifulSoup(file.read_text(), "html.parser").find("link", rel="canonical")
+        link = BeautifulSoup(file.read_text(encoding="utf-8"), "html.parser").find("link", rel="canonical")
         href = (link.get("href") or "").rstrip("/") if link else ""
         return bool(href) and href != rec["url"].rstrip("/"), False
     return False, False

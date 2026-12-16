@@ -9,6 +9,7 @@ Outputs
      accuracy (correct / partly / incorrect / refused), hallucination rate, citation correctness,
      correct refusals, wrong refusals.
   3. Paired comparison on answerable topics scored in both conditions: exact McNemar test on "correct".
+  Week 11 (T40): each rubric rate also gets a 95% Wilson interval (column *_ci95).
   Written to results/week9_scores.csv and results/week9_agreement.csv.
 
 Run: .venv/bin/python eval/score_answers.py   (any time; it reports how many items are scored so far)
@@ -66,6 +67,15 @@ def share(s, value):
     return (round((s == value).mean(), 3), len(s)) if len(s) else (None, 0)
 
 
+def wilson_ci(rate, n, z=1.96):
+    """95% Wilson score interval as 'low-high' (week 11, T40); blank when nothing is scored."""
+    if rate is None or not n:
+        return None
+    centre = (rate + z * z / (2 * n)) / (1 + z * z / n)
+    half = z * ((rate * (1 - rate) / n + z * z / (4 * n * n)) ** 0.5) / (1 + z * z / n)
+    return f"{max(0.0, centre - half):.3f}-{min(1.0, centre + half):.3f}"
+
+
 def measures(d):
     gold = pd.read_csv(ROOT / "eval/gold_set.csv")[["qid", "answerable"]]
     d = d.merge(gold, on="qid")
@@ -80,6 +90,9 @@ def measures(d):
     out["citations_all_correct"], out["n_cited"] = share(cit, "all correct")
     out["correct_refusals"], out["n_unanswerable"] = share(u.refusal, "correct refusal")
     out["wrong_refusals"] = out["accuracy_refused"]
+    for rate, n in (("accuracy_correct", "n_answerable"), ("hallucination_rate", "n_answered"),
+                    ("citations_all_correct", "n_cited"), ("correct_refusals", "n_unanswerable")):
+        out[f"{rate}_ci95"] = wilson_ci(out[rate], out[n])
     return out
 
 

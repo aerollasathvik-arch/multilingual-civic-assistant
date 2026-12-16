@@ -62,7 +62,7 @@ def windows(words):
 
 
 def main():
-    pages = [json.loads(l) for l in open(ROOT / "data/processed/pages.jsonl")]
+    pages = [json.loads(l) for l in open(ROOT / "data/processed/pages.jsonl", encoding="utf-8")]
     rows = []
     for p in pages:
         for s_i, s in enumerate(merge_small(p["sections"])):

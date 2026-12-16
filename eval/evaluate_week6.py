@@ -71,7 +71,7 @@ def load_questions():
 
 def run_search(qs, pipe):
     if SEARCH_CACHE.exists():
-        return json.loads(SEARCH_CACHE.read_text())
+        return json.loads(SEARCH_CACHE.read_text(encoding="utf-8"))
     out = {}
     for r in qs.itertuples():
         out[f"{r.qid}-{r.lang}"] = pipe.search(r.question, k=3, lang=r.lang)

@@ -1,4 +1,6 @@
 // Week 8 front-end (T34): language picker, right-to-left layout, cited answers and source cards.
+// Voice (added after week 9): speak a question (Whisper on the server) and listen to the answer (the browser's
+// own on-device voice, or MMS-TTS on the server). Recordings stay in memory and are never stored.
 // Model output is only ever inserted with textContent, never innerHTML.
 "use strict";
 (() => {
@@ -14,6 +16,11 @@
   let statusKey = null;    // kept so messages can be re-translated when the language changes
   let errorKey = null;
   let last = null;         // last answer, redrawn when the language changes
+  let voiceInfo = null;    // {listen, speak: [languages]} from /api/status; null when the server has no voice
+  let rec = null;          // the recording in progress
+  let speaking = null;     // the answer being read aloud
+  const RATE = 16000;      // what Whisper expects
+  const MAX_SECONDS = 30;
 
   const fill = (s, vars) => s.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
   const t = (key, vars = {}) => fill((T && (T[ui]?.[key] ?? T.en[key])) ?? key, { max: maxChars, ...vars });
@@ -91,6 +98,8 @@
       const r = await fetch("/api/status", { cache: "no-store" });
       const j = await r.json();
       backend = j.status;
+      voiceInfo = j.voice || null;
+      updateVoiceButtons();
       if (j.max_chars && j.max_chars !== maxChars) { maxChars = j.max_chars; applyLanguage(ui); }
     } catch {
       backend = "unreachable";
@@ -110,6 +119,8 @@
   async function ask(event) {
     event.preventDefault();
     if (busy) return;
+    if (rec) stopRecording(false);
+    stopSpeaking();
     const question = $("question").value.trim();
     if (!question) return showError("empty");
     if (question.length > maxChars) return showError("too_long");
@@ -261,7 +272,202 @@
     $("sources").replaceChildren(...byNumber.map(sourceCard));
 
     document.title = `${heading} – ${t("page_title")}`;
+    updateListen();
     if (moveFocus) $("result-heading").focus();
+  }
+
+  // ---------- voice: speaking a question ----------
+  function setLabel(id, key) {  // data-i18n changes too, so a language switch keeps the current label
+    const node = $(id);
+    node.dataset.i18n = key;
+    node.textContent = t(key);
+  }
+
+  function canRecord() {
+    return Boolean(voiceInfo?.listen && navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  }
+
+  function updateVoiceButtons() {
+    $("mic").hidden = !canRecord();
+    updateListen();
+  }
+
+  async function toggleMic() {
+    if (rec) return stopRecording(true);
+    if (busy) return;
+    clearError();
+    stopSpeaking();
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia(
+        { audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    } catch {
+      return setStatus("err_mic");
+    }
+    try {
+      const ctx = new AudioContext();
+      await ctx.audioWorklet.addModule("/static/recorder.js");
+      const source = ctx.createMediaStreamSource(stream);
+      const node = new AudioWorkletNode(ctx, "recorder", { numberOfInputs: 1, numberOfOutputs: 0 });
+      const chunks = [];
+      node.port.onmessage = (e) => chunks.push(e.data);
+      source.connect(node);
+      rec = { ctx, stream, source, node, chunks, timer: setTimeout(() => stopRecording(true), MAX_SECONDS * 1000) };
+    } catch {
+      stream.getTracks().forEach((track) => track.stop());
+      return setStatus("err_mic");
+    }
+    $("mic").dataset.recording = "";
+    setLabel("mic-text", "mic_stop");
+    setStatus("listening");
+  }
+
+  function stopRecording(send) {
+    const r = rec;
+    if (!r) return;
+    rec = null;
+    clearTimeout(r.timer);
+    r.source.disconnect();
+    r.node.port.onmessage = null;
+    r.stream.getTracks().forEach((track) => track.stop());  // the microphone is off from here
+    const rate = r.ctx.sampleRate;
+    r.ctx.close();
+    $("mic").removeAttribute("data-recording");
+    setLabel("mic-text", "mic_start");
+    if (send) transcribe(toWav(r.chunks, rate));
+    else setStatus(null);
+  }
+
+  // Average the samples that fall into each 1/16000 s (enough filtering for speech), then 16-bit PCM in a WAV.
+  function toWav(chunks, rate) {
+    const total = chunks.reduce((n, c) => n + c.length, 0);
+    const all = new Float32Array(total);
+    let at = 0;
+    for (const c of chunks) { all.set(c, at); at += c.length; }
+    const ratio = rate / RATE;
+    const out = new Int16Array(Math.min(Math.floor(total / ratio), MAX_SECONDS * RATE));
+    for (let i = 0; i < out.length; i++) {
+      const a = Math.floor(i * ratio);
+      const b = Math.min(total, Math.max(a + 1, Math.floor((i + 1) * ratio)));
+      let sum = 0;
+      for (let j = a; j < b; j++) sum += all[j];
+      const v = Math.max(-1, Math.min(1, sum / (b - a)));
+      out[i] = v < 0 ? v * 32768 : v * 32767;
+    }
+    const buf = new ArrayBuffer(44 + out.length * 2);
+    const dv = new DataView(buf);
+    const text = (offset, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(offset + i, s.charCodeAt(i)); };
+    text(0, "RIFF"); dv.setUint32(4, 36 + out.length * 2, true); text(8, "WAVE");
+    text(12, "fmt "); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, RATE, true); dv.setUint32(28, RATE * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    text(36, "data"); dv.setUint32(40, out.length * 2, true);
+    new Int16Array(buf, 44).set(out);
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  async function transcribe(wav) {
+    busy = true;
+    for (const id of ["ask", "mic"]) $(id).setAttribute("aria-disabled", "true");
+    setStatus("transcribing", true);
+    try {
+      const r = await fetch("/api/transcribe", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: wav });
+      const j = await r.json().catch(() => null);
+      if (!r.ok) {
+        const code = j?.error;
+        return setStatus(code === "no_speech" ? "err_no_speech" : code === "too_long" ? "err_audio_long" : "err_voice");
+      }
+      // The words go into the box, not straight to the assistant: the person checks them first.
+      const box = $("question");
+      box.value = j.text;
+      clearError();
+      setStatus("check_question");
+      box.focus();
+    } catch {
+      setStatus("err_network");
+    } finally {
+      busy = false;
+      for (const id of ["ask", "mic"]) $(id).removeAttribute("aria-disabled");
+    }
+  }
+
+  // ---------- voice: listening to the answer ----------
+  // Only voices on this device (localService): a browser's online voices would send the answer to another company.
+  function deviceVoice(lang) {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = speechSynthesis.getVoices()
+      .filter((v) => v.localService && v.lang.toLowerCase().replace("_", "-").split("-")[0] === lang);
+    return (lang === "en" && voices.find((v) => /-GB$/i.test(v.lang.replace("_", "-")))) || voices[0] || null;
+  }
+
+  function canSpeak(lang) {
+    return Boolean(deviceVoice(lang) || voiceInfo?.speak?.includes(lang));
+  }
+
+  function updateListen() {
+    $("listen").hidden = !(last && canSpeak(last.lang));
+  }
+
+  function spokenText(res) {
+    const lines = res.answer.split("\n")
+      .map((line) => line.replace(/\*\*/g, "").replace(/\s*\[\d+\]/g, "").replace(BULLET, "").trim())
+      .filter(Boolean);
+    if (res.health_note) lines.push(res.health_note);
+    return lines.join("\n").slice(0, 3000);
+  }
+
+  function finishSpeaking(token) {
+    if (speaking !== token) return;
+    speaking = null;
+    setLabel("listen-text", "listen");
+  }
+
+  function stopSpeaking() {
+    const token = speaking;
+    if (!token) return;
+    token.stop();
+    finishSpeaking(token);
+  }
+
+  async function toggleListen() {
+    if (speaking) return stopSpeaking();
+    if (!last) return;
+    const res = last;
+    const text = spokenText(res);
+    const voice = deviceVoice(res.lang);
+    const token = { stop: () => {} };
+    speaking = token;
+    setLabel("listen-text", "listen_stop");
+    if (voice) {
+      const u = new SpeechSynthesisUtterance(text);
+      u.voice = voice;
+      u.lang = voice.lang;
+      u.rate = 0.95;  // a little slower: many listeners use a second language
+      u.onend = u.onerror = () => finishSpeaking(token);
+      token.stop = () => speechSynthesis.cancel();
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+      return;
+    }
+    setStatus("preparing_audio", true);
+    try {
+      const r = await fetch("/api/speak", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text, lang: res.lang }),
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      const url = URL.createObjectURL(await r.blob());
+      if (speaking !== token) { URL.revokeObjectURL(url); return; }  // stopped while the audio was prepared
+      const audio = new Audio(url);
+      const done = () => { URL.revokeObjectURL(url); finishSpeaking(token); };
+      audio.onended = done;
+      audio.onerror = done;
+      token.stop = () => { audio.pause(); URL.revokeObjectURL(url); };
+      if (statusKey === "preparing_audio") setStatus(null);
+      await audio.play();
+    } catch {
+      if (speaking === token) setStatus("err_voice");
+      finishSpeaking(token);
+    }
   }
 
   function renderExamples() {
@@ -292,6 +498,9 @@
       if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("ask-form").requestSubmit();
     });
     $("question").addEventListener("input", () => { if (errorKey) clearError(); });
+    $("mic").addEventListener("click", toggleMic);
+    $("listen").addEventListener("click", toggleListen);
+    if ("speechSynthesis" in window) speechSynthesis.addEventListener?.("voiceschanged", updateListen);
     // Citation links move keyboard focus to the source card, not just the scroll position.
     $("answer").addEventListener("click", (e) => {
       const link = e.target.closest("a.cite");

@@ -121,6 +121,16 @@ textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
 }
 .button:hover { text-decoration: underline; }
 .button[aria-disabled="true"] { cursor: progress; opacity: 0.85; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.button.secondary { color: var(--brand); background: var(--bg); border-color: var(--brand); }
+.button.listen { margin-block-end: 1rem; }
+/* Recording: red button with a white dot, and the label changes to "Stop recording" (not colour alone). */
+#mic[data-recording] { color: var(--brand-ink); background: var(--error); border-color: var(--error); }
+#mic .dot { display: none; }
+#mic[data-recording] .dot {
+  display: inline-block; width: 0.7em; height: 0.7em; border-radius: 50%; background: currentColor;
+  margin-inline-end: 0.5rem; vertical-align: 0;
+}
 
 .status { min-height: 1.6em; color: var(--muted); }
 .status.busy::before {
@@ -194,5 +204,6 @@ textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
 
 @media (forced-colors: active) {
   .button, .example, .source { border: 2px solid ButtonText; }
+  #mic[data-recording] { border-style: dashed; }
   :focus-visible { outline: 3px solid Highlight; }
 }

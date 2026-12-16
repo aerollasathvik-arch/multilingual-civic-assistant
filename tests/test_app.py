@@ -80,7 +80,12 @@ class ServerTest(unittest.TestCase):
     def test_status(self):
         status, _, body = self.request("/api/status")
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(body), {"status": "ready", "max_chars": app.MAX_CHARS})
+        self.assertEqual(json.loads(body), {"status": "ready", "max_chars": app.MAX_CHARS, "voice": None})
+
+    def test_voice_off_by_default(self):
+        """A Backend made without a voice factory (as in tests and the notebooks) offers no voice endpoints."""
+        for path in ("/api/transcribe", "/api/speak"):
+            self.assertEqual(self.request(path, {"text": "hi", "lang": "en"})[0], 404, path)
 
     def test_answer_shape(self):
         status, headers, body = self.request("/api/ask", {"question": "  Jak zarejestrować\nsię u lekarza?  "})

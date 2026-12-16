@@ -208,14 +208,14 @@ Q = {
 
 def main():
     pages = {}
-    for line in open(ROOT / "data/processed/pages.jsonl"):
+    for line in open(ROOT / "data/processed/pages.jsonl", encoding="utf-8"):
         r = json.loads(line)
         pages[r["url"]] = " ".join(s["text"] for s in r["sections"]).lower()
     bad = [(q, url) for q, (_, url, ev, _) in Q.items() if url not in pages or ev.lower() not in pages[url]]
     if bad:
         sys.exit(f"evidence not found on gold page: {bad}")
     out = ROOT / "eval/queries.csv"
-    with out.open("w", newline="") as f:
+    with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["qid", "domain", "lang", "question", "gold_url", "evidence", "translation_status"])
         for qid, (domain, url, ev, qs) in Q.items():

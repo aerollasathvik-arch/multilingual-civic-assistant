@@ -77,7 +77,7 @@ def without_note(answer, lang):
 
 def corpus_numbers():
     nums = set()
-    for line in open(ROOT / "data/processed/pages.jsonl"):
+    for line in open(ROOT / "data/processed/pages.jsonl", encoding="utf-8"):
         page = json.loads(line)
         nums |= numbers(page["title"] + " " + " ".join(s["heading"] + " " + s["text"] for s in page["sections"]))
     return nums
@@ -123,14 +123,16 @@ def grounded_calibration():
     return pd.concat([d.reset_index(drop=True), pd.DataFrame(measures)], axis=1)
 
 
-def run_ungrounded(qs):
+def run_ungrounded(qs, gen=None):
+    """gen: an already loaded Generator (avoids a second copy of the model on a small GPU)."""
     done = pd.read_csv(UNGROUNDED) if UNGROUNDED.exists() else pd.DataFrame()
     have = set(zip(done.qid, done.lang)) if len(done) else set()
     jobs = [r for r in qs.itertuples() if (r.qid, r.lang) not in have]
     if not jobs:
         return done
-    from generate import Generator
-    gen = Generator()
+    if gen is None:
+        from generate import Generator
+        gen = Generator()
     rows = done.to_dict("records") if len(done) else []
     print(len(jobs), "ungrounded answers to generate", flush=True)
     for n, r in enumerate(jobs, 1):

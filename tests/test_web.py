@@ -52,7 +52,8 @@ TEXT_PAIRS = [
     ("link-visited", "bg", "visited links"), ("link-visited", "surface", "visited links on cards"),
     ("brand-ink", "brand", "header text, Ask button"), ("ink", "notice-bg", "research notice"),
     ("ink", "health-bg", "NHS 111/999 note"), ("error", "bg", "error message"),
-    ("ink", "focus-halo", "skip link"),
+    ("ink", "focus-halo", "skip link"), ("brand-ink", "error", "microphone button while recording"),
+    ("brand", "bg", "Speak and Listen buttons"),
 ]
 # Borders of controls and focus indicators need 3:1 against what is next to them (1.4.11, 2.4.13 guidance).
 UI_PAIRS = [
@@ -99,6 +100,8 @@ class TranslationTest(unittest.TestCase):
     def test_keys_used_by_page_exist(self):
         used = set(re.findall(r'data-i18n="([\w]+)"', HTML))
         used |= set(re.findall(r'\bt\("(\w+)"', JS))
+        for call in re.findall(r"\b(?:setStatus|setLabel)\((.*?)\);", JS):  # keys given to these, not ids or codes
+            used |= set(re.findall(r'(?<!=== )(?<!\$\()(?<!contains\()"(\w+)"', call)) - {"mic-text", "listen-text"}
         used |= {f"err_{c}" for c in ("empty", "too_long", "loading", "error", "server", "network", "bad_request")}
         missing = used - set(I18N["en"])
         self.assertFalse(missing, f"keys used but not translated: {missing}")
@@ -184,6 +187,16 @@ class PageTest(unittest.TestCase):
     def test_model_text_never_parsed_as_html(self):
         found = re.findall(r"\.(?:inner|outer)HTML\s*\+?=|insertAdjacentHTML\s*\(|document\.write\s*\(", JS)
         self.assertEqual(found, [])
+
+    def test_voice_buttons(self):
+        """Hidden until the server and browser support them; real buttons with text labels, not icons alone."""
+        for bid, key in (("mic", "mic_start"), ("listen", "listen")):
+            attrs = [a for t, a in self.tags if a.get("id") == bid][0]
+            self.assertEqual((attrs.get("type"), "hidden" in attrs), ("button", True), bid)
+            self.assertIn(f'data-i18n="{key}"', HTML)
+        self.assertNotIn("aria-pressed", HTML)  # the label itself changes (Speak / Stop recording)
+        self.assertIn("localService", JS)       # only on-device browser voices read answers aloud
+        self.assertIn("track.stop()", JS)       # the microphone is released when recording stops
 
     def test_targets_at_least_24px(self):
         """2.5.8 Target Size (Minimum): buttons and the select are 2.75rem = 44px tall."""

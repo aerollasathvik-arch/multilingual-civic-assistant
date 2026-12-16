@@ -73,4 +73,4 @@ if __name__ == "__main__":
         for qid, by_lang in QUESTIONS.items():
             for lang, q in by_lang.items():
                 w.writerow([qid, lang, q, "source" if lang == "en" else "unverified"])
-    print("wrote", out, 5 * len(QUESTIONS), "rows")
+    print("wrote", out.relative_to(ROOT), 5 * len(QUESTIONS), "rows")

@@ -30,7 +30,7 @@ MINILM = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 def naive_chunks():
     """Reproduce the notebook: whole page text cut every 150 words, no headings."""
     rows = []
-    for line in open(ROOT / "data/processed/pages.jsonl"):
+    for line in open(ROOT / "data/processed/pages.jsonl", encoding="utf-8"):
         p = json.loads(line)
         words = " ".join(s["text"] for s in p["sections"]).split()
         for i in range(0, len(words), 150):

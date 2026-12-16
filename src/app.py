@@ -4,12 +4,15 @@
       -> POST /api/ask {"question": "..."}
       -> Assistant.ask (assistant.py, unchanged pipeline: direct mode, threshold 0.0052, yes/no check)
       -> JSON: answer, answer language, refusal flag, health note, source cards with dates
+    optional voice (src/voice.py, added after week 9; off with --no-voice):
+      -> POST /api/transcribe (16 kHz WAV) -> Whisper -> {"text", "lang"} for the question box
+      -> POST /api/speak {"text", "lang"} -> MMS-TTS -> WAV, when the browser has no voice for the language
 
 Design choices (see docs/week-08-report.md):
   * Python standard library only (http.server): no new dependencies, nothing to deploy.
   * Binds to 127.0.0.1 by default and calls no outside service, so questions never leave the machine
     (docs/ethics-notes.md). Questions are not logged or stored: the request log has method, path and
-    status only.
+    status only. Voice recordings are handled in memory and never stored or logged either.
   * The models take a minute or two to load, so the page is served at once and the assistant loads in
     a background thread; /api/status tells the page when it is ready.
   * One question at a time (a lock): the models are not thread-safe, and a laptop has one GPU.
@@ -31,15 +34,18 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 WEB = ROOT / "web"
 MAX_CHARS = 500     # longest question accepted; the longest test question is under 200 characters
 MAX_BODY = 8_192    # bytes; 500 Arabic or Urdu characters are about 1 KB of UTF-8
+MAX_AUDIO = 1_100_000  # bytes; 31 s of 16 kHz 16-bit mono WAV
+MAX_SPEAK_BODY = 16_384  # bytes; an answer read aloud (3,000 characters at most)
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
          ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
-         ".svg": "image/svg+xml"}
+         ".svg": "image/svg+xml", ".wav": "audio/wav"}
 SECURITY_HEADERS = {
     # Everything is served from this machine: no fonts, scripts or trackers from elsewhere.
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; "
-                               "base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+                               "media-src 'self' blob:; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
+    "Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
 }
 SOURCE_KEYS = ("n", "title", "heading", "url", "source", "public_updated_at", "fetched_at")
 
@@ -47,8 +53,10 @@ SOURCE_KEYS = ("n", "title", "heading", "url", "source", "public_updated_at", "f
 class Backend:
     """Loads the assistant in a background thread and answers one question at a time."""
 
-    def __init__(self, factory):
+    def __init__(self, factory, voice_factory=None):
         self.factory = factory
+        self.voice_factory = voice_factory  # None: no voice buttons on the page
+        self._voice = None
         self.assistant = None
         self.error = None
         self.loaded = threading.Event()
@@ -79,6 +87,27 @@ class Backend:
             t0 = time.time()
             result = self.assistant.ask(question)
             return public(result, time.time() - t0)
+
+    # Voice models load on first use, under the same lock: one model call at a time on one GPU.
+    def voice(self):
+        if self._voice is None:
+            self._voice = self.voice_factory()
+        return self._voice
+
+    def voice_info(self):
+        """What the page may offer: listening, and the languages the server can read aloud."""
+        if self.voice_factory is None:
+            return None
+        import voice
+        return {"listen": True, "speak": [lang for lang in voice.LANGS if voice.speaks_numbers(lang)]}
+
+    def transcribe(self, wav):
+        with self.lock:
+            return self.voice().transcribe(wav)
+
+    def speak(self, text, lang):
+        with self.lock:
+            return self.voice().speak(text, lang)
 
 
 @functools.cache
@@ -158,7 +187,8 @@ def make_handler(backend):
         def do_GET(self):
             path = self.path.split("?")[0]
             if path == "/api/status":
-                return self.send_json(HTTPStatus.OK, {"status": backend.status(), "max_chars": MAX_CHARS})
+                return self.send_json(HTTPStatus.OK, {"status": backend.status(), "max_chars": MAX_CHARS,
+                                                      "voice": backend.voice_info()})
             name = "index.html" if path in ("/", "/index.html") else path.removeprefix("/static/")
             if name == path:  # neither the page nor /static/...
                 return self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
@@ -167,17 +197,30 @@ def make_handler(backend):
                 return self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
             self.send(HTTPStatus.OK, file.read_bytes(), TYPES[file.suffix], cache="no-cache")
 
-        def do_POST(self):
-            if self.path.split("?")[0] != "/api/ask":
-                return self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+        def read_body(self, limit):
+            """The request body, or None after sending an error (the body is never logged)."""
             try:
                 length = int(self.headers.get("Content-Length", "0"))
             except ValueError:
                 length = -1
-            if not 0 < length <= MAX_BODY:
-                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "too_long" if length > MAX_BODY
-                                                               else "bad_request"})
-            question, error = validate(self.rfile.read(length))
+            if not 0 < length <= limit:
+                if limit < length <= 4 * limit:
+                    self.rfile.read(length)  # read and drop it, so the browser gets the error, not a broken pipe
+                self.close_connection = True  # an unread oversized body must not be parsed as a request
+                self.send_json(HTTPStatus.BAD_REQUEST, {"error": "too_long" if length > limit else "bad_request"})
+                return None
+            return self.rfile.read(length)
+
+        def do_POST(self):
+            path = self.path.split("?")[0]
+            if path in ("/api/transcribe", "/api/speak"):
+                return self.voice_request(path)
+            if path != "/api/ask":
+                return self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+            body = self.read_body(MAX_BODY)
+            if body is None:
+                return
+            question, error = validate(body)
             if error:
                 return self.send_json(HTTPStatus.BAD_REQUEST, {"error": error})
             status = backend.status()
@@ -187,6 +230,31 @@ def make_handler(backend):
                 return self.send_json(HTTPStatus.OK, backend.ask(question))
             except Exception:
                 traceback.print_exc()  # the traceback has no question text in it
+                return self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "server"})
+
+        def voice_request(self, path):
+            if backend.voice_factory is None:
+                return self.send_json(HTTPStatus.NOT_FOUND, {"error": "not_found"})
+            import voice
+            body = self.read_body(MAX_AUDIO if path == "/api/transcribe" else MAX_SPEAK_BODY)
+            if body is None:
+                return
+            try:
+                if path == "/api/transcribe":
+                    return self.send_json(HTTPStatus.OK, backend.transcribe(body))
+                try:
+                    data = json.loads(body.decode("utf-8"))
+                    text, lang = data["text"], data["lang"]
+                    assert isinstance(text, str) and lang in voice.LANGS and 0 < len(text) <= voice.MAX_SPEAK_CHARS
+                except (UnicodeDecodeError, ValueError, KeyError, TypeError, AssertionError):
+                    return self.send_json(HTTPStatus.BAD_REQUEST, {"error": "bad_request"})
+                return self.send(HTTPStatus.OK, backend.speak(text, lang), TYPES[".wav"])
+            except voice.VoiceError as e:
+                return self.send_json(HTTPStatus.BAD_REQUEST, {"error": e.code})
+            except LookupError:  # no number words for this language on the server: the page uses the browser voice
+                return self.send_json(HTTPStatus.NOT_FOUND, {"error": "no_voice"})
+            except Exception:
+                traceback.print_exc()  # no audio or text in the traceback
                 return self.send_json(HTTPStatus.INTERNAL_SERVER_ERROR, {"error": "server"})
 
     return Handler
@@ -202,6 +270,8 @@ def main(argv=None):
     ap.add_argument("--port", type=int, default=8000)
     ap.add_argument("--mode", choices=("direct", "translate"), default="direct",
                     help="answer language: direct (chosen in week 6) or NLLB back-translation")
+    ap.add_argument("--no-voice", action="store_true",
+                    help="no speaking or listening (the voice models need about 2 GB more memory)")
     args = ap.parse_args(argv)
     if args.host not in ("127.0.0.1", "localhost", "::1"):
         print(f"warning: listening on {args.host}; questions travel over the network unencrypted", file=sys.stderr)
@@ -215,7 +285,11 @@ def main(argv=None):
         device = None if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else None
         return Assistant(pipeline=SearchPipeline(translator_device=device), mode=args.mode)
 
-    backend = Backend(load).start()
+    def load_voice():
+        import voice
+        return voice.Voice()
+
+    backend = Backend(load, None if args.no_voice else load_voice).start()
     server = make_server(backend, args.host, args.port)
     print(f"serving on http://{args.host}:{args.port}  (models loading in the background)", flush=True)
     try:

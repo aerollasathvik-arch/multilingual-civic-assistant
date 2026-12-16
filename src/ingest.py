@@ -54,7 +54,7 @@ def fetch_govuk(path, domain, raw=RAW):
     r.raise_for_status()
     data = r.json()
     url = "https://www.gov.uk/" + path
-    (raw / f"{page_id(url)}.json").write_text(r.text)
+    (raw / f"{page_id(url)}.json").write_text(r.text, encoding="utf-8")
     det = data.get("details", {})
     html = "".join(det.get(f, "") for f in GOVUK_TEXT_FIELDS if isinstance(det.get(f), str))
     for part in det.get("parts", []):
@@ -72,7 +72,7 @@ def fetch_govuk(path, domain, raw=RAW):
 def fetch_nhs(url, domain, raw=RAW):
     r = requests.get(url, headers=UA, timeout=30)
     r.raise_for_status()
-    (raw / f"{page_id(url)}.html").write_text(r.text)
+    (raw / f"{page_id(url)}.html").write_text(r.text, encoding="utf-8")
     soup = BeautifulSoup(r.text, "html.parser")
     reviewed = soup.find(string=lambda s: s and "Page last reviewed" in s)
     reviewed = reviewed.strip().split(":", 1)[1].strip() if reviewed else ""
@@ -116,7 +116,7 @@ def main():
             failed.append((target, repr(e)))
             print(f"FAIL {target}: {e}")
         time.sleep(0.5)
-    with OUT.open("w") as f:
+    with OUT.open("w", encoding="utf-8") as f:
         for rec in records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(f"\n{len(records)} pages written to {OUT.relative_to(ROOT)}; {len(failed)} failed")

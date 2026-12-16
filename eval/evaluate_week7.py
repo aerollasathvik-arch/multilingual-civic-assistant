@@ -60,7 +60,7 @@ def load_questions():
 
 
 def run_search(qs, pipe):
-    cache = json.loads(SEARCH_CACHE.read_text()) if SEARCH_CACHE.exists() else {}
+    cache = json.loads(SEARCH_CACHE.read_text(encoding="utf-8")) if SEARCH_CACHE.exists() else {}
     for r in qs.itertuples():
         key = f"{r.qid}-{r.lang}"
         if key not in cache:
